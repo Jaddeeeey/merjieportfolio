@@ -1,0 +1,456 @@
+/* ------------------------------------------------------------------------- */
+/* 1. CSS Variables (Custom Properties) - LIGHT VIBRANT PALETTE */
+/* ------------------------------------------------------------------------- */
+:root {
+    /* Primary Colors */
+    --color-background: #ffffff;    /* Clean White background */
+    --color-surface: #fcfcfc;       /* Near-white for cards/containers (subtle layering) */
+    --color-text-primary: #1a1a1a;   /* Richer, darker text for high readability */
+    --color-text-secondary: #505050; /* Darker gray for secondary text */
+    
+    /* ACCENT COLORS (Vibrant Fuchsia - Enhanced for contrast) */
+    --color-accent: #ff007f;        /* Deep Fuchsia/Magenta */
+    --color-accent-dark: #cc0066;   /* Darker shade for buttons/strong links */
+    --color-accent-hover: #ff3399;  /* Lighter Pink for hover/focus */
+    
+    /* Typography & Spacing */
+    --font-family-sans: 'Inter', system-ui, sans-serif;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.75rem; /* Slightly increased */
+    --spacing-lg: 4rem;    /* Increased large spacing for more white space */
+    
+    /* Effects */
+    --border-radius-sm: 8px;        /* Softer corners overall */
+    --border-radius-md: 12px;
+    --transition-speed: 0.35s;      /* Smoother transitions */
+    --shadow-polished: 0 8px 20px rgba(0, 0, 0, 0.05); /* Soft, elevated look */
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. Base & Utility */
+/* ------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Apply variables and smooth scrolling */
+body {
+    font-family: var(--font-family-sans);
+    line-height: 1.6;
+    background-color: var(--color-background);
+    color: var(--color-text-primary); /* Changed to dark text */
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent); /* Headings use the primary accent color */
+}
+
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+a:hover {
+    color: var(--color-accent-hover);
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. Header & Navigation */
+/* ------------------------------------------------------------------------- */
+header {
+    background: var(--color-surface); /* Light surface */
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1); /* Subtle, light shadow */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#main-nav {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+}
+
+#main-nav h1 {
+    font-size: 1.5rem;
+    color: var(--color-text-primary); /* Dark text */
+    margin: 0;
+}
+
+#main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-lg); 
+}
+
+#main-nav a {
+    color: var(--color-text-secondary); /* Subdued text color */
+    font-weight: 500;
+    padding: var(--spacing-xs);
+    position: relative;
+    transition: color var(--transition-speed);
+}
+#main-nav a:hover {
+    color: var(--color-accent);
+}
+
+/* Underline animation effect for modern look */
+#main-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: width var(--transition-speed);
+}
+#main-nav a:hover::after {
+    width: 100%;
+}
+
+
+/* ------------------------------------------------------------------------- */
+/* 4. Main Content Area & Sections */
+/* ------------------------------------------------------------------------- */
+#content-area {
+    min-height: 80vh;
+    padding: var(--spacing-lg) var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Styling for dynamically loaded sections */
+#content-area section {
+    padding: var(--spacing-lg) 0;
+    animation: fadeIn 0.8s ease-out; 
+}
+
+/* Keyframe animation for dynamic content */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. Hero/About Section Specifics */
+/* ------------------------------------------------------------------------- */
+/* --- 5. Hero/About Section Specifics - Updated for Realistic Layout --- */
+
+/* Resetting the old centralized style */
+#about {
+    text-align: left; /* No longer centered */
+}
+
+/* Modern Two-Column Grid */
+.about-grid {
+    display: grid;
+    /* 1fr for the text, and 300px width for the photo column */
+    grid-template-columns: 1fr 350px; 
+    gap: var(--spacing-lg);
+    align-items: start;
+    margin-top: var(--spacing-lg);
+}
+
+/* Left Column Styling */
+.about-photo-card {
+    background-color: var(--color-surface);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center; /* Center contents of the card */
+    order: 2; /* Move this column to the right on desktop */
+}
+
+.profile-image {
+    width: 100%; /* Take up the width of the card */
+    max-width: 250px;
+    height: auto;
+    border-radius: var(--border-radius-md); /* Use squared corners for a realistic photo frame look */
+    object-fit: cover;
+    margin-bottom: var(--spacing-md);
+    border: 3px solid var(--color-accent);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3); 
+}
+
+/* Quick Facts Styling */
+.quick-facts p {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+.quick-facts strong {
+    color: var(--color-text-primary);
+}
+
+/* Right Column (Narrative) Styling */
+.about-narrative {
+    padding-top: var(--spacing-sm);
+    order: 1; /* Keep this column on the left on desktop */
+}
+
+.narrative-heading {
+    color: var(--color-text-primary); /* Dark text for section headings */
+    font-size: 1.8rem;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+.about-narrative p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Key Contributions List */
+.key-contributions {
+    list-style: none; /* Remove default bullet points */
+    padding-left: 0;
+}
+.key-contributions li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    color: var(--color-text-primary);
+}
+
+/* Custom bullet point using the accent color */
+.key-contributions li::before {
+    content: '★'; /* Star or checkmark symbol */
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Mobile Responsiveness for About Section */
+@media (max-width: 900px) {
+    .about-grid {
+        /* Stack the columns vertically on smaller screens */
+        grid-template-columns: 1fr;
+    }
+    .about-photo-card {
+        order: 1; /* Move photo card to the top on mobile */
+    }
+    .about-narrative {
+        order: 2; /* Keep narrative below the photo on mobile */
+    }
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. Projects Section (Advanced Grid Layout) */
+/* ------------------------------------------------------------------------- */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.project-card {
+    background-color: var(--color-surface); /* Light card surface */
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Lighter shadow for light mode */
+    border-left: 5px solid var(--color-accent); 
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.project-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Slightly darker shadow on hover */
+}
+
+.project-card h3 {
+    margin-top: 0;
+    color: var(--color-accent);
+}
+
+.project-links a {
+    margin-right: var(--spacing-sm);
+    font-weight: bold;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 7. Footer */
+/* ------------------------------------------------------------------------- */
+footer {
+    text-align: center;
+    padding: var(--spacing-md);
+    border-top: 1px solid #e0e0e0; /* Light separator line */
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 8. Responsiveness (Media Queries) */
+/* (Standard media queries remain the same) */
+/* ------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    #main-nav {
+        padding: var(--spacing-sm);
+    }
+    #main-nav ul {
+        gap: var(--spacing-md);
+    }
+}
+
+@media (max-width: 600px) {
+    #main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    #main-nav h1 {
+        width: 100%;
+        margin-bottom: var(--spacing-md);
+    }
+    #main-nav ul {
+        width: 100%;
+        justify-content: space-around;
+        gap: var(--spacing-sm);
+    }
+    #main-nav li {
+        flex-grow: 1;
+        text-align: center;
+    }
+    #about h2 {
+        font-size: 2rem;
+    }
+}
+
+/* --- Contact Section Specific Styles --- */
+
+/* Title and Tagline adjustments */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+.contact-tagline {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Grid layout for the form and links side-by-side on desktop */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr; 
+    gap: var(--spacing-lg);
+    align-items: flex-start;
+}
+
+.contact-form-container,
+.contact-links-container {
+    background-color: var(--color-surface);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Light shadow */
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid #dcdcdc; /* Light border */
+    border-radius: var(--border-radius-sm);
+    background-color: var(--color-background); /* White input background */
+    color: var(--color-text-primary);
+    transition: border-color var(--transition-speed);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-accent);
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 0, 127, 0.3); /* Lighter glow */
+}
+
+.form-group textarea {
+    resize: vertical; 
+}
+
+/* Submit Button */
+.submit-button {
+    display: block;
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-accent);
+    color: var(--color-background); /* White text on magenta button */
+    font-weight: bold;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color var(--transition-speed), transform 0.2s;
+}
+.submit-button:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Social Links List */
+.social-links {
+    list-style: none;
+    padding: 0;
+}
+
+.link-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--spacing-md);
+}
+
+.link-btn {
+    display: inline-block;
+    background-color: #ededed; /* Light gray button background */
+    color: var(--color-accent); /* Magenta link text */
+    padding: 8px 15px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5px;
+    transition: background-color var(--transition-speed);
+}
+.link-btn:hover {
+    background-color: #e0e0e0;
+    text-decoration: none; 
+}
+
+.link-text {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-left: 15px; 
+}
+
+/* Mobile Responsiveness for Contact */
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
